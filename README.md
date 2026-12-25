@@ -4,6 +4,12 @@ An interactive **3D bin-packing and container load optimisation** web app built 
 
 **Live Demo:** https://packopt-3d.pages.dev/
 
+## Demo
+
+![PackOpt 3D Interactive Demo](assets/demo.gif)
+
+> Full HD walkthrough: [assets/demo.mp4](assets/demo.mp4) (1280×720, H.264, ~550 KB) — shows the bottom-up loading animation, camera presets, `FFD` vs `LAFF` switching, Explode & X-Ray modes, the 14-unit mixed dispatch preset, step inspector, benchmark charts, and light/dark studio toggle.
+
 ---
 
 ## Features
@@ -39,6 +45,9 @@ An interactive **3D bin-packing and container load optimisation** web app built 
 ```text
 packopt-3d/
 ├── .github/workflows/ci.yml   # Typecheck, test, and build CI
+├── assets/
+│   ├── demo.gif               # Auto-playing README walkthrough
+│   └── demo.mp4               # 1280×720 H.264 walkthrough video
 ├── docs/
 │   ├── plan.md                # Implementation plan
 │   └── proposal.md            # Project proposal (redacted)

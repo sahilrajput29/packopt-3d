@@ -333,8 +333,8 @@ a:focus-visible {
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
-  padding-right: 4px;
-  max-width: 190px;
+  padding-right: 8px;
+  max-width: 225px;
 }
 
 .preset-select-pill:focus {
@@ -1033,44 +1033,29 @@ a:focus-visible {
   display: block;
 }
 
-.hud-top-left {
+.hud-top-bar {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 12px;
+  left: 12px;
+  right: 12px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 6px;
   pointer-events: none;
   z-index: 5;
 }
 
-.hud-top-left > * {
-  pointer-events: auto;
-}
-
-.hud-top-right {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.hud-top-right > * {
+.hud-top-bar > * {
   pointer-events: auto;
 }
 
 .hud-pill {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 4px 6px;
+  gap: 1px;
+  padding: 3px 4px;
   border-radius: var(--r-full);
   background: var(--glass);
   border: 1px solid var(--border-hairline);
@@ -1082,14 +1067,14 @@ a:focus-visible {
 .hud-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 11px;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
   border-radius: var(--r-full);
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.14s, color 0.14s;
@@ -1123,23 +1108,13 @@ a:focus-visible {
   cursor: pointer;
 }
 
-.hud-containers {
-  position: absolute;
-  top: 62px;
-  left: 16px;
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  z-index: 5;
-}
-
 /* Floating Hover Card */
 .hud-hover-card {
   position: absolute;
-  bottom: 84px;
-  left: 16px;
-  max-width: 310px;
-  padding: 12px 14px;
+  bottom: 72px;
+  left: 12px;
+  max-width: 280px;
+  padding: 10px 12px;
   border-radius: var(--r-md);
   background: var(--glass-strong);
   border: 1px solid var(--border-hairline);
@@ -1151,19 +1126,30 @@ a:focus-visible {
 /* Floating Legend Pill */
 .hud-legend {
   position: absolute;
-  bottom: 84px;
-  right: 16px;
+  bottom: 72px;
+  right: 12px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 7px 14px;
+  gap: 10px;
+  padding: 5px 11px;
   border-radius: var(--r-full);
   background: var(--glass);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-float);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--text-secondary);
+  z-index: 5;
+}
+
+/* Container switcher chips tucked neatly below top bar */
+.hud-containers {
+  position: absolute;
+  top: 86px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
   z-index: 5;
 }
 

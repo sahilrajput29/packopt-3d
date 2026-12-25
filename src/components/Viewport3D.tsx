@@ -97,17 +97,23 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       if (!cameraRef.current || !controlsRef.current || !plan) return;
       const { length: L, width: W, height: H } = plan.container;
       const maxDim = Math.max(L, W, H, 60);
-      const targetEnd = new THREE.Vector3(0, H * 0.44, 0);
+      const aspect = cameraRef.current.aspect || 1.2;
+      const distScale = aspect < 1.15 ? 1.22 / Math.max(0.68, aspect) : 1;
+      const targetEnd = new THREE.Vector3(0, H * 0.42, 0);
       let camEnd: THREE.Vector3;
 
       if (preset === 'iso') {
-        camEnd = new THREE.Vector3(maxDim * 1.18, maxDim * 0.92, maxDim * 1.24);
+        camEnd = new THREE.Vector3(
+          maxDim * 1.24 * distScale,
+          maxDim * 0.96 * distScale,
+          maxDim * 1.3 * distScale
+        );
       } else if (preset === 'front') {
-        camEnd = new THREE.Vector3(0, H * 0.5, maxDim * 1.65);
+        camEnd = new THREE.Vector3(0, H * 0.5, maxDim * 1.72 * distScale);
       } else if (preset === 'top') {
-        camEnd = new THREE.Vector3(0.01, maxDim * 1.85, 0.01);
+        camEnd = new THREE.Vector3(0.01, maxDim * 1.92 * distScale, 0.01);
       } else {
-        camEnd = new THREE.Vector3(maxDim * 1.65, H * 0.5, 0);
+        camEnd = new THREE.Vector3(maxDim * 1.72 * distScale, H * 0.5, 0);
       }
 
       setActivePreset(preset);
@@ -596,8 +602,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
     <div className="viewport-root">
       <div className="viewport-canvas" ref={hostRef} />
 
-      {/* Top-Left HUD: Camera Views + Layer Filter */}
-      <div className="hud-top-left">
+      {/* Non-overlapping Flex-Wrap Top HUD Bar */}
+      <div className="hud-top-bar">
         <div className="hud-pill" role="group" aria-label="Camera views">
           {(['iso', 'front', 'top', 'side'] as CameraPreset[]).map((preset) => (
             <button
@@ -611,22 +617,6 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           ))}
         </div>
 
-        <div className="hud-pill" role="group" aria-label="Layer filter">
-          {activeLayerOptions.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              className={`hud-btn ${layerFilter === opt.id ? 'active' : ''}`}
-              onClick={() => setLayerFilter(opt.id)}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Top-Right HUD: Display Mode + Explode + Dimensions */}
-      <div className="hud-top-right">
         <div className="hud-pill" role="group" aria-label="Shading mode">
           {(['solid', 'xray', 'wire'] as ViewMode[]).map((m) => (
             <button
@@ -636,6 +626,19 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               onClick={() => setViewMode(m)}
             >
               {m === 'xray' ? 'X-Ray' : m === 'wire' ? 'Wire' : 'Solid'}
+            </button>
+          ))}
+        </div>
+
+        <div className="hud-pill" role="group" aria-label="Layer filter">
+          {activeLayerOptions.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              className={`hud-btn ${layerFilter === opt.id ? 'active' : ''}`}
+              onClick={() => setLayerFilter(opt.id)}
+            >
+              {opt.label}
             </button>
           ))}
         </div>
